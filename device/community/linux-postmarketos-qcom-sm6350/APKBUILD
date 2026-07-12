@@ -2,11 +2,12 @@ maintainer="Luca Weiss <luca@lucaweiss.eu>"
 _flavor="postmarketos-qcom-sm6350"
 pkgname=linux-$_flavor
 pkgver=7.0.8
-pkgrel=2
+pkgrel=3
 pkgdesc="Mainline Kernel fork for SM6350/SM7225 devices"
 arch="aarch64"
 _carch="arm64"
-url="https://github.com/sm6350-mainline/linux"
+# TEMPORARY fork with pdx213 UFS quirk; revert to sm6350-mainline once merged
+url="https://github.com/asrcpq/linux_xperia10iii"
 license="GPL-2.0-only"
 options="!strip !check !tracedeps
 	pmb:cross-native
@@ -30,17 +31,17 @@ makedepends="
 	zstd
 "
 
-_repo="linux"
+_repo="linux_xperia10iii"
 _config="config-$_flavor.$arch"
-_tag="v$pkgver-sm6350"
+_branch="7.0.8"
 
 # Source
 source="
-	https://github.com/sm6350-mainline/$_repo/archive/$_tag/$_repo-$_tag.tar.gz
+	$_repo-$_branch.tar.gz::https://github.com/asrcpq/$_repo/archive/refs/heads/$_branch.tar.gz
 	0001-resolve_btfids-preserve-tag-and-parameter-names-when.patch
 	$_config
 "
-builddir="$srcdir/$_repo-$pkgver-sm6350"
+builddir="$srcdir/$_repo-$_branch"
 
 prepare() {
 	default_prepare
