@@ -1,0 +1,79 @@
+# LOCAL ONLY: blobs extracted from stock XQ-BT44_MVNO_JP_62.1.A.1.431
+# (sin_modem image + vendor partition), .mdt/.bNN pre-squashed to .mbn.
+# For upstreaming this needs a redistributable blob repo (FairBlobs-style)
+# instead of a tarball committed next to the APKBUILD.
+maintainer=""
+pkgname=firmware-sony-pdx213
+pkgver=20260712
+pkgrel=0
+pkgdesc="Firmware for Sony Xperia 10 III"
+subpackages="
+	$pkgname-adreno
+	$pkgname-adsp
+	$pkgname-cdsp
+	$pkgname-ipa
+	$pkgname-modem
+	"
+url="https://postmarketos.org"
+arch="aarch64"
+license="proprietary"
+options="!check !strip !archcheck !tracedeps textrels pmb:cross-native"
+source="$pkgname-blobs-$pkgver.tar.gz"
+builddir="$srcdir"
+_fwdir="usr/lib/firmware/qcom/sm6350/sony/pdx213"
+
+package() {
+	# parent package is empty
+	mkdir -p "$pkgdir"
+}
+
+adreno() {
+	pkgdesc="Sony Xperia 10 III adreno firmware"
+
+	install -Dm644 "$builddir"/qcom/a619_gmu.bin -t \
+		"$subpkgdir/usr/lib/firmware/qcom/"
+	install -Dm644 "$builddir"/qcom/sm6350/sony/pdx213/a615_zap.mbn -t \
+		"$subpkgdir/$_fwdir/"
+}
+
+adsp() {
+	pkgdesc="Sony Xperia 10 III adsp firmware"
+
+	install -Dm644 "$builddir"/qcom/sm6350/sony/pdx213/adsp.mbn -t \
+		"$subpkgdir/$_fwdir/"
+	install -Dm644 "$builddir"/qcom/sm6350/sony/pdx213/adsp*.jsn -t \
+		"$subpkgdir/$_fwdir/"
+}
+
+cdsp() {
+	pkgdesc="Sony Xperia 10 III cdsp firmware"
+
+	install -Dm644 "$builddir"/qcom/sm6350/sony/pdx213/cdsp.mbn -t \
+		"$subpkgdir/$_fwdir/"
+	install -Dm644 "$builddir"/qcom/sm6350/sony/pdx213/cdsp*.jsn -t \
+		"$subpkgdir/$_fwdir/"
+}
+
+ipa() {
+	pkgdesc="Sony Xperia 10 III ipa firmware"
+
+	install -Dm644 "$builddir"/qcom/sm6350/sony/pdx213/ipa_fws.mbn -t \
+		"$subpkgdir/$_fwdir/"
+}
+
+modem() {
+	pkgdesc="Sony Xperia 10 III modem firmware (incl. integrated WLAN fw)"
+
+	install -Dm644 "$builddir"/qcom/sm6350/sony/pdx213/modem.mbn -t \
+		"$subpkgdir/$_fwdir/"
+	install -Dm644 "$builddir"/qcom/sm6350/sony/pdx213/modem*.jsn -t \
+		"$subpkgdir/$_fwdir/"
+
+	cp -r "$builddir"/qcom/sm6350/sony/pdx213/modem_pr/ \
+		"$subpkgdir/$_fwdir/"
+	find "$subpkgdir/$_fwdir/" -type f -exec chmod 0644 {} \;
+}
+
+sha512sums="
+5bc55a7924b1401e19876599710f868c89d336010346a3d3a30fae904ae683a41f466a619acb3316e8b091c302d98e4bfda6dcfb06b1b0f8a67fd0e5fec6b144  firmware-sony-pdx213-blobs-20260712.tar.gz
+"

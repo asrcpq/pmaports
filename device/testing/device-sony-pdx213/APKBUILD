@@ -3,15 +3,24 @@ maintainer=""
 pkgname=device-sony-pdx213
 pkgdesc="Sony Xperia 10 III"
 pkgver=1
-pkgrel=0
+pkgrel=2
 url="https://postmarketos.org"
 license="MIT"
 arch="aarch64"
 options="!check !archcheck"
 depends="
+	firmware-sony-pdx213-adreno
+	firmware-sony-pdx213-adsp
+	firmware-sony-pdx213-cdsp
+	firmware-sony-pdx213-ipa
+	firmware-sony-pdx213-modem
+	firmware-qcom-adreno-a630-sqe
+	linux-firmware-ath10k
 	linux-postmarketos-qcom-sm6350
 	mkbootimg
 	postmarketos-base
+	soc-qcom
+	soc-qcom-modem
 "
 makedepends="devicepkg-dev"
 source="
@@ -28,6 +37,6 @@ package() {
 }
 
 sha512sums="
-a415d10c45c9c21a428ce02a27751357600081667621f768519ab0fbd39ac3bcafac7a505fa83c5cb1c516c87d02d536f4ef2912c580c347430da4f62ff8b390  deviceinfo
+910012751448e4ef129db3674d17bc1b03763339dc98302a00c45206d031a3fa3f586ea1922a13140f8c6ee4fb72b24b2dda2c4e6c8772aea1ffe554c1034529  deviceinfo
 e70bae17df23dcaaaea0e2d3616556f04baa23f8ee1357785c0f539bf97282d8ddff53953e155b72689bb73beb38c2da3d08de2a61e866684edfa10a6593885d  modules-initfs
 "

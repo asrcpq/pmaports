@@ -33,15 +33,15 @@ makedepends="
 
 _repo="linux_xperia10iii"
 _config="config-$_flavor.$arch"
-_branch="7.0.8"
+_rev="82cce129210fe7f7f7034130821ad572403c91de"
 
 # Source
 source="
-	$_repo-$_branch.tar.gz::https://github.com/asrcpq/$_repo/archive/refs/heads/$_branch.tar.gz
+	$_repo-$_rev.tar.gz::https://github.com/asrcpq/$_repo/archive/$_rev.tar.gz
 	0001-resolve_btfids-preserve-tag-and-parameter-names-when.patch
 	$_config
 "
-builddir="$srcdir/$_repo-$_branch"
+builddir="$srcdir/$_repo-$_rev"
 
 prepare() {
 	default_prepare
@@ -77,7 +77,7 @@ package() {
 }
 
 sha512sums="
-093482fdcd06def78e6ad6b4cdabba532a8fc665b430afa8d30f3f70b24df9e3a3fd2adb4c7283d48b1c9802f6ce4b21e9a5dc4e17e9f02e24c3941eaed829bc  linux-v7.0.8-sm6350.tar.gz
+595d1d5f83ea1f2bc05c43f30c1516bb6b1efd1f6ead7929d4d81a789469d948d2c8455ebb72002e91b541dd3f251300a7213c395f28911107b9d8246b695917  linux_xperia10iii-82cce129210fe7f7f7034130821ad572403c91de.tar.gz
 4e705e038a91466a86fc5317b0028c2220aa1e7a4807e5d86db2f9ac815a927c59666a8f21ed50c4632147d3ce183d8042378a76f95341dbcd3db1047faf39e3  0001-resolve_btfids-preserve-tag-and-parameter-names-when.patch
-809a12218519949ed091e001d6ef670c0604c9a6546a1e44e3051a13f29341806c53eb94403a3abcbb4da0db4ed37d1e2bea6da1ab445b7009cc94c4de9d26c4  config-postmarketos-qcom-sm6350.aarch64
+80ab086ae55973fe38c34c95b5029140afa336dc02cc2bd043fb8977a0ab2d7633889eb31f812fd8df8daad3cb944d4366db37a923556a94914596896062108f  config-postmarketos-qcom-sm6350.aarch64
 "
